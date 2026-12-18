@@ -366,12 +366,19 @@
       <div class="card-title">⚙️ Camera Settings</div>
       <div class="settings-grid">
         <div class="setting-item">
-          <label>Resolution</label>
+          <label>Format / Resolution</label>
           <select id="resSelect">
-            <option value="3840x2160" selected>4K UHD (3840×2160)</option>
-            <option value="2704x1520">2.7K (2704×1520)</option>
-            <option value="1920x1080">1080p (1920×1080)</option>
-            <option value="1280x720">720p (1280×720)</option>
+            <optgroup label="▭ YouTube Long Format (16:9)">
+              <option value="3840x2160">4K UHD 16:9 (3840×2160)</option>
+              <option value="2704x1520">2.7K 16:9 (2704×1520)</option>
+              <option value="1920x1080" selected>1080p Long (1920×1080)</option>
+              <option value="1280x720">720p Long (1280×720)</option>
+            </optgroup>
+            <optgroup label="▯ YouTube Shorts (9:16)">
+              <option value="2160x3840">4K Shorts 9:16 (2160×3840)</option>
+              <option value="1080x1920">1080p Shorts 9:16 (1080×1920)</option>
+              <option value="720x1280">720p Shorts 9:16 (720×1280)</option>
+            </optgroup>
           </select>
         </div>
         <div class="setting-item">
