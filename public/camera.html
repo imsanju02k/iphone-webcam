@@ -331,6 +331,19 @@
     socket.emit('camera:join', { roomId: ROOM_ID });
   }
 
+  // ── Auto-switch ratio on iPhone rotation ─────────────────────────────────
+  function getDeviceRatio() {
+    if (screen.orientation && screen.orientation.type) {
+      return screen.orientation.type.startsWith('landscape') ? '16:9' : '9:16';
+    }
+    return window.innerWidth > window.innerHeight ? '16:9' : '9:16';
+  }
+  window.addEventListener('orientationchange', () => {
+    setTimeout(() => {
+      if (localStream) switchRatio(getDeviceRatio());
+    }, 250);
+  });
+
   // ── Switch ratio (16:9 ↔ 9:16) ──────────────────────────────────────────
   async function switchRatio(ratio) {
     if (ratio === currentRatio) return;
