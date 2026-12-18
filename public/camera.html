@@ -299,6 +299,7 @@
             facingMode: { ideal: facingMode },
             width:      { ideal: res.w, min: 320 },
             height:     { ideal: res.h, min: 240 },
+            aspectRatio:{ ideal: currentRatio === '16:9' ? 16 / 9 : 9 / 16 },
             frameRate:  { ideal: 30,   min: 15  },
           },
           audio: false
